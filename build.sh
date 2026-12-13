@@ -16,7 +16,9 @@ case "$mode" in
     *) echo "Usage: build.sh [--sim | --prepare | --release | --release-personal | --sign | --sign-personal | --sign-dev]" >&2; exit 2 ;;
 esac
 [[ $(uname -s) == Darwin ]] || { echo "LiLite builds natively on macOS with Xcode." >&2; exit 1; }
-export PATH="$HOME/.local/bin:$PATH"   # meson / ninja / pkg-config for the MediaKit libraries
+export PATH="$HOME/.local/bin:$PATH"
+# libplacebo shader generation needs jinja2 in the Homebrew python meson uses
+/opt/homebrew/bin/python3 -m pip install --break-system-packages -q jinja2 2>/dev/null || python3 -m pip install --break-system-packages -q jinja2 2>/dev/null || true   # meson / ninja / pkg-config for the MediaKit libraries
 mkdir -p "$root/build" "$root/dist"
 # One build at a time: staging, DerivedData and dist/ are shared.
 exec 9>"$root/build/.pili-build.lock"
