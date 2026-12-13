@@ -1,0 +1,11 @@
+#!name=航旅纵横精简去广告（v16）
+#!desc=只去三处：我的页腰部banner、首页顶部广告、开屏广告；脚本走jsDelivr镜像
+#!author=豆汁（参考 ddgksf2013, aoomee）
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Umetrip.png
+#!tag=去广告
+[Rewrite]
+^https:\/\/oss\.umetrip\.com\/fs\/advert\/ reject-img
+[Script]
+http-response ^https:\/\/(?:umerp|umehome|sns)\.umetrip\.com\/gateway\/api\/umetrip\/native(?:\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/umetrip-v14.js, requires-body=true, binary-body-mode=true, timeout=10, tag=航旅纵横精简去广告
+[MitM]
+hostname = umerp.umetrip.com, umehome.umetrip.com, sns.umetrip.com, oss.umetrip.com
