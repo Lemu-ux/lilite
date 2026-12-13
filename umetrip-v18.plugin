@@ -1,0 +1,11 @@
+#!name=航旅纵横精简去广告（v18诊断）
+#!desc=诊断版：脚本运行时弹通知显示rpid
+#!author=豆汁
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Umetrip.png
+#!tag=去广告
+[Rewrite]
+^https:\/\/oss\.umetrip\.com\/fs\/advert\/ reject-img
+[Script]
+http-response ^https:\/\/(?:umerp|umehome)\.umetrip\.com\/gateway\/api\/umetrip\/native(?:\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/umetrip-v18.js, requires-body=true, binary-body-mode=true, timeout=10, tag=航旅纵横精简去广告
+[MitM]
+hostname = umerp.umetrip.com, umehome.umetrip.com, oss.umetrip.com
