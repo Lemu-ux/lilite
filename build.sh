@@ -7,6 +7,8 @@
 #   ./build.sh --release-personal  Release, device, unsigned, personal-team discovery
 #   ./build.sh --sign | --sign-personal | --sign-dev   Release, Xcode automatic signing (PILI_TEAM)
 set -euo pipefail
+exec > >(tee /tmp/lilite-build.log) 2>&1
+trap 'rc=$?; if [ $rc -ne 0 ]; then echo "::error::BUILDLOG $(tail -c 2500 /tmp/lilite-build.log | tr "\n" "|" )"; fi' EXIT
 root=$(cd "$(dirname "$0")" && pwd)
 mode=${1:-}
 case "$mode" in
