@@ -1,0 +1,7 @@
+#!name=航旅纵横机票页诊断
+#!desc=临时诊断：定位机票页顶部横幅接口
+#!author=豆汁
+[Script]
+http-response ^https://airticket\.umetrip\.com/ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/umetrip-air-diag.js, requires-body=true, binary-body-mode=true, timeout=10, tag=机票页诊断
+[MitM]
+hostname = airticket.umetrip.com
