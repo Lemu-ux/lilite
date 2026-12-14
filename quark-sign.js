@@ -39,8 +39,10 @@ if (typeof $request !== "undefined" && $request && $request.url) {
         $notification.post("夸克扫描王签到", "请求失败", String(err));
       } else {
         let title = "签到结果", msg = "";
+        console.log("[夸克签到] 返回原文前200: " + String(respBody).slice(0, 200));
         try {
-          const r = JSON.parse(b64decode(respBody));
+          let r;
+          try { r = JSON.parse(respBody); } catch (e1) { r = JSON.parse(b64decode(respBody)); }
           if (r.code === 0) {
             const coin = r.data && r.data.currObtainWelfare ? r.data.currObtainWelfare.coin : null;
             title = "签到成功";
