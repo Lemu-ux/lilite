@@ -1,10 +1,10 @@
 #!name=喜马拉雅底栏诊断
-#!desc=临时诊断：找出含刷剧/会员底栏数据的接口，找到后可删除
+#!desc=临时诊断v2：找出底栏tab配置接口，找到后可删除
 #!author=豆汁
 #!system=ios
 
 [Script]
-http-response ^https://(mobile|mobilehera|mobwsa|m|mwsa)\.ximalaya\.com/ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/ximalaya-diag.js, requires-body=true, timeout=10, tag=喜马拉雅底栏诊断
+http-response ^https://[^/]+\.ximalaya\.com/ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/ximalaya-diag.js, requires-body=true, timeout=10, tag=喜马拉雅底栏诊断
 
 [MITM]
-hostname = mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com
+hostname = *.ximalaya.com
