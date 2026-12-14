@@ -21,11 +21,7 @@ if (typeof $request !== "undefined" && $request && $request.url) {
     $done();
   } else {
     const data = JSON.parse(raw);
-    let body = data.body;
-    try {
-      const obj = JSON.parse(b64decode(body));
-      if (obj.timestamp) { obj.timestamp = String(Date.now()); body = b64encode(JSON.stringify(obj)); }
-    } catch (e) {}
+    const body = data.body; // 原样重放，改时间戳会破坏签名校验（code 1002）
     const headers = {};
     for (const k in data.headers) {
       const lk = k.toLowerCase();
