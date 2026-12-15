@@ -110,6 +110,7 @@ struct EpisodePlayer: View {
   @State private var composeBullet = false
   @State private var bulletDraft = ""
   @State private var theater = false
+  @State private var theaterByRotation = false
   @State private var theaterCovering = false
   @State private var reload = 0
   private func episodePlaylist(_ current: SeasonInfo.Episode) -> AnyView? {
@@ -437,12 +438,16 @@ struct EpisodePlayer: View {
       AutoTheater(
         model: model, cid: episode.cid, presented: $theater, inheritPresentation: resumeFullscreen)
     )
+    .modifier(RotateToFullscreen(
+      theater: $theater, byRotation: $theaterByRotation, covering: theaterCovering,
+      enabled: UIDevice.current.userInterfaceIdiom == .phone && !WindowCanvas.shared.large
+        && episode.cid != nil))
     .theaterCover(requested: $theater, player: model.engine, covering: $theaterCovering) { entry in
       TheaterSheet(
         subject: .init(cid: episode.cid, oid: oid, type: course ? 33 : 1,bvid:episode.bvid, aid: episode.aid, comments: showReplies),
         playlist: JoinedPlaybackPanels.merge(libraryPanel, episodePlaylist(episode), fullscreen: true),
         episodes: libraryPanel == nil ? episodeCards(episode) : [], model: model, keyStep: keyboardStep,
-        entry: entry, closing: !theater, covered: { theaterCovering = $0 }, close: { theater = false },
+        entry: entry, closing: !theater, closeWhenUpright: theaterByRotation, covered: { theaterCovering = $0 }, close: { theater = false },
         engagement: course
           ? nil : .init(bvid: episode.bvid, aid: episode.aid, episode: episode.id, copyright: 1))
     }
