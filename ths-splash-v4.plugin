@@ -1,0 +1,12 @@
+#!name=同花顺去开屏广告v4
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/60/8a/5d/608a5d17-c25f-4967-8449-68a9823f6bbc/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+#!desc=只去开屏：请求侧摘除 adtype 里的 kaiping，响应侧删 data.kaiping，其他广告位保留。需 MITM+重写+脚本开关开、证书已信任，并手动确认 adm.10jqka.com.cn 在 MITM 主机名里。装好后删除重装同花顺清缓存，连开两次验证。
+#!system=ios
+#!author=豆汁
+
+[Script]
+http-request ^https://adm\.10jqka\.com\.cn/interface/ad/recommend script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/ths-kaiping-v4.js, requires-body=true, timeout=10, tag=同花顺去开屏v4-请求
+http-response ^https://adm\.10jqka\.com\.cn/interface/ad/recommend script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/ths-kaiping-v4.js, requires-body=true, timeout=10, tag=同花顺去开屏v4-响应
+
+[MITM]
+hostname = adm.10jqka.com.cn
