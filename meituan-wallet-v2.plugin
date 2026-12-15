@@ -1,0 +1,11 @@
+#!name=美团去钱包v2
+#!desc=只隐藏我的页钱包栏（按 wallet 关键词匹配模块名），其他不动
+#!author=豆汁
+#!tag=去广告
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg
+
+[Rewrite]
+response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/i then response.json.jq(`if (.children|type)=="array" then .children |= map(select(((.name // "") | test("wallet";"i")) | not)) else . end`)
+
+[Mitm]
+hostname = mt-personalcenter.meituan.com
