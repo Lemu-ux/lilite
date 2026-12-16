@@ -1,0 +1,12 @@
+#!name=PingMe自动签到
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/PingMe.png
+#!desc=打开PingMe抓取签到参数（仅存本机），每天08:30和20:30自动签到+领取视频奖励并通知余额。脚本作者：怎么肥事，奶思修改版
+#!author=怎么肥事/奶思（豆汁打包Loon版）
+#!system=ios
+
+[Script]
+http-request ^https://api\.pingmeapp\.net/app/queryBalanceAndBonus script-path=https://cdn.jsdelivr.net/gh/fmz200/wool_scripts@main/Scripts/cookie/get_cookie.js, tag=PingMe抓取签到参数, timeout=10
+cron "30 8,20 * * *" script-path=https://cdn.jsdelivr.net/gh/fmz200/wool_scripts@main/Scripts/PingMe/PingMeSignin.js, tag=PingMe自动签到, timeout=120
+
+[MITM]
+hostname = api.pingmeapp.net
