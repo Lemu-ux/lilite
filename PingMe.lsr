@@ -1,0 +1,5 @@
+# PingMe 分流规则（豆汁）
+# 导入后把策略改成你固定的单个节点，不要用自动测速组
+DOMAIN-SUFFIX,pingmeapp.net
+DOMAIN-SUFFIX,pingme.tel
+DOMAIN-KEYWORD,pingme
