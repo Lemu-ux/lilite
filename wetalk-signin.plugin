@@ -1,0 +1,12 @@
+#!name=WeTalk签到与5次视频
+#!desc=每日 08:55 自动签到+5次视频奖励。先打开 WeTalk 进入「我的」页获取 CK（有通知），之后自动执行。改自 ZenmoFeiShi/Qx 的 wetalk.js，适配 Loon。
+#!author=ZenmoFeiShi (Loon适配: 豆汁)
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/pingme.png
+
+[Script]
+http-request ^https://api\.wetalkapp\.com/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@99ad68fad3e69ae7ed5ec3621e44c6ba584ae96d/wetalk-loon.js, tag=WeTalk获取CK, timeout=10
+http-response ^https://api\.wetalkapp\.com/app/getInviteCode script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@99ad68fad3e69ae7ed5ec3621e44c6ba584ae96d/wetalk-loon.js, tag=WeTalk邀请码, timeout=10, requires-body=true
+cron "55 8 * * *" script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@99ad68fad3e69ae7ed5ec3621e44c6ba584ae96d/wetalk-loon.js, tag=WeTalk签到与5次视频, timeout=300
+
+[MITM]
+hostname = api.wetalkapp.com
