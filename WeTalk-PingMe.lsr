@@ -1,0 +1,7 @@
+# WeTalk + PingMe 分流规则
+# 策略请选一个手动固定的单节点（不要用自动测速组），放在规则靠前位置
+DOMAIN-SUFFIX,wetalkapp.com
+DOMAIN-SUFFIX,pingmeapp.net
+DOMAIN-SUFFIX,pingme.tel
+DOMAIN-KEYWORD,wetalk
+DOMAIN-KEYWORD,pingme
