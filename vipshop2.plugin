@@ -1,0 +1,10 @@
+#!name=唯品会净化
+#!desc=去除个人中心/购物车/消息/收藏页的瀑布流推荐、超V横幅、弹窗和开屏广告，其他不动。
+#!author=豆汁
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/97/c0/6f97c0f7-dc5f-d033-7b51-0ca40d2af568/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
+
+[Script]
+http-response ^https:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/(layout\/operations\/(page|multi_page)|layout\/channel_b\/scene_data|activity\/advertisement\/get|operation\/(popup|startup)\/v\d) script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@4bf7229312b2485d82bd6d2b4820a57f8f0fd3ee/vipshop2.js, requires-body=true, timeout=10, tag=唯品会净化
+
+[MITM]
+hostname = mapi.appvipshop.com
