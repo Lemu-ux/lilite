@@ -1,7 +1,7 @@
 #!name=WeTalk + PingMe 分流
 #!desc=api.wetalkapp.com、api.pingmeapp.net 两条精确域名分流，策略选手动固定的单节点。
 #!author=豆汁
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/2a/6f/3e2a6f0c-0000-0000-0000-000000000000/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/c5/9f/a2c59f3e-be77-cd0f-1f5c-533f933ff404/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg
 
 [Rule]
 DOMAIN,api.wetalkapp.com
