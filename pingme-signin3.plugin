@@ -1,0 +1,12 @@
+#!name=PingMe签到与5次视频
+#!desc=每日 08:25 自动签到+5次视频奖励。先打开 PingMe 进入余额/我的页获取 CK（有通知），之后自动执行。改自 ZenmoFeiShi/Qx 的 pingme.js，适配 Loon。与旧版 PingMe自动签到插件不要同时启用。
+#!author=ZenmoFeiShi (Loon适配: 豆汁)
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/c5/9f/a2c59f3e-be77-cd0f-1f5c-533f933ff404/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg
+
+[Script]
+http-request ^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@10af23584e8bba84c7d996305341448c5853c351/pingme-loon.js, tag=PingMe获取CK, timeout=10
+http-response ^https://api\.pingmeapp\.net/app/getInviteCode script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@10af23584e8bba84c7d996305341448c5853c351/pingme-loon.js, tag=PingMe邀请码, timeout=10, requires-body=true
+cron "25 8 * * *" script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@10af23584e8bba84c7d996305341448c5853c351/pingme-loon.js, tag=PingMe签到与5次视频, timeout=300
+
+[MITM]
+hostname = api.pingmeapp.net
