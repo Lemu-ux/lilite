@@ -1,0 +1,13 @@
+#!name=锦江荟去广告
+#!desc=只移除锦江荟开屏广告和悬浮AI按钮，其他不动。参照杏九插件与抓包接口，脚本镜像到 jsDelivr 保证 Loon 能拉到。
+#!author=杏九 (镜像: 豆汁)
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/ec/59/89ec59ea-6cfc-c6ba-8853-900e04130f1f/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg
+
+[Script]
+http-response ^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@1d208e292ac85b21354715a2c361432929648c68/jinjiang-splash.js, requires-body=true, timeout=10, tag=锦江荟净化-主接口
+http-response ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-hotel-banner\/activity\/getActivityInfo(\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@1d208e292ac85b21354715a2c361432929648c68/jinjiang-splash.js, requires-body=true, timeout=10, tag=锦江荟净化-列表横幅
+http-response ^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@1d208e292ac85b21354715a2c361432929648c68/jinjiang-splash.js, requires-body=true, timeout=10, tag=锦江荟净化-营销弹窗
+http-request ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$ script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@1d208e292ac85b21354715a2c361432929648c68/jinjiang-splash.js, requires-body=true, timeout=10, tag=锦江荟净化-附近酒店
+
+[MITM]
+hostname = hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com
