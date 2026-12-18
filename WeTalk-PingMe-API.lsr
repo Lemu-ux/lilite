@@ -1,0 +1,4 @@
+# WeTalk + PingMe API 分流规则
+# 策略选手动固定的单节点，放在规则靠前位置
+DOMAIN,api.wetalkapp.com
+DOMAIN,api.pingmeapp.net
