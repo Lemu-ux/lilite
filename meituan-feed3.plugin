@@ -1,0 +1,12 @@
+#!name=美团购物车我的推荐3
+#!desc=删购物车推荐流、我的页推荐流、钱包和工具栏，其他不动
+#!author=ZenmoFeiShi, niu93
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/97/73/b69773c3-7e4b-7da7-538a-b55f1476da3a/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!tag=去广告
+
+[Script]
+http-response ^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$) script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@f80594a0efb4596fe54cde04158d1e819ab564a4/meituan3.js,requires-body=true,timeout=10,tag=美团信息流
+http-response ^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@f80594a0efb4596fe54cde04158d1e819ab564a4/meituan3.js,requires-body=true,timeout=10,tag=美团我的页面
+
+[MitM]
+hostname = feedguess.meituan.com, mt-personalcenter.meituan.com
