@@ -1,0 +1,10 @@
+#!name=唯品会瀑布流隐藏
+#!desc=隐藏购物车和我的中心瀑布流，脚本版。参考 nono 的 scene_data 改写，改脚本处理 base64 响应体。
+#!author=豆汁（参考 nono）
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/8b/36/7f8b3603-05b4-0a0d-1772-ad14e79a29f6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg
+
+[Script]
+http-response ^https:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/channel_b\/scene_data script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@3931ee68cd24cdf97795967fd69a0200500e33b0/vipshop3.js, requires-body=true, timeout=10, tag=唯品会瀑布流
+
+[MITM]
+hostname = mapi.appvipshop.com
