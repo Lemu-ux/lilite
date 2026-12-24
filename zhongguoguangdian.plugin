@@ -8,5 +8,8 @@ request if ${url} ~= /^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/version
 
 request if ${url} ~= /^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/busi\/qryNumberOwnership/i then reject(200, `{"code":"0000","msg":"success","data":{}}`)
 
+[Rule]
+DOMAIN,h5.10099.com.cn,REJECT
+
 [MITM]
 hostname = app.10099.com.cn
