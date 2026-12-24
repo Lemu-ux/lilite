@@ -6,5 +6,7 @@
 [Rewrite]
 request if ${url} ~= /^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/version\/getFlashScreenPage/i then reject(200, `{"code":"0000","msg":"success","data":[]}`)
 
+request if ${url} ~= /^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/busi\/qryNumberOwnership/i then reject(200, `{"code":"0000","msg":"success","data":{}}`)
+
 [MITM]
 hostname = app.10099.com.cn
