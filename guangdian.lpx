@@ -1,0 +1,11 @@
+#!name=中国广电营业厅
+#!desc=去开屏广告
+#!author=豆汁
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1d/6c/c5/1d6cc501-554b-4836-bd3f-8747468cc9b1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png
+#!homepage=https://github.com/Lemu-ux/LiLite
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/app\.10099\.com\.cn\/contact-web\/api\/version\/getFlashScreenPage/i then reject(200, `{"code":"0000","msg":"success","data":[]}`)
+
+[MITM]
+hostname = app.10099.com.cn
