@@ -1,0 +1,11 @@
+#!name=夸克扫描王去弹窗横幅
+#!desc=只删进App充值弹窗和首页会员年卡横幅，其他不动
+#!author=豆汁
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/1f/c4/7d1fc492-0be3-632b-420b-0036f3bba695/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png
+#!homepage=https://github.com/Lemu-ux/LiLite
+
+[Script]
+response if ${url} ~= /^https?:\/\/open-cms-api\.quark\.cn\/open-cms/i then script("https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@90070b2f846367e27955bef3139e19aba9b6e05d/quark-scan-clean.js") with tag="夸克扫描王去弹窗横幅", requires_body=true, timeout=15
+
+[MITM]
+hostname = open-cms-api.quark.cn
