@@ -4,7 +4,7 @@
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/8b/36/7f8b3603-05b4-0a0d-1772-ad14e79a29f6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg
 
 [Script]
-http-response ^https:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/channel_b\/scene_data script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@umetrip-v14/vipshop8.js, requires-body=true, timeout=10, tag=唯品会瀑布流v8
+http-response ^https:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/channel_b\/scene_data script-path=https://cdn.jsdelivr.net/gh/Lemu-ux/LiLite@3de13af6caea2fbc76f4a1e2c5b6f3190816228d/vipshop8.js, requires-body=true, timeout=10, tag=唯品会瀑布流v8
 
 [MITM]
 hostname = mapi.appvipshop.com
